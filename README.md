@@ -267,7 +267,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 本仓库以 **MIT 许可证** 开源（`LICENSE`）：任何人都可以自由下载、修改、重新构建和再发布，无需额外授权。
 
 - 仓库地址：<https://github.com/Emirie923/fudai-helper-android>
-- 下载源码：打开仓库页面点绿色「Code」→「Download ZIP」；或 `git clone https://github.com/Emirie923/fudai-helper-android.git`
+- 下载源码：打开仓库页面点绿色「Code」→「Download ZIP」；或 `git clone https://github.com/Emirie923/fudai-helper-android.git`；也可在 [v1.13.0 Release](https://github.com/Emirie923/fudai-helper-android/releases/tag/v1.13.0) 页面下载自动打包的 `Source code (zip / tar.gz)`
 - 项目为原生 Android（Java / Gradle 8.7 / AGP 8.x），已附带 Gradle Wrapper：
   - Windows：双击 `gradlew.bat`，或命令行 `gradlew.bat assembleRelease`
   - macOS / Linux：`chmod +x gradlew && ./gradlew assembleRelease`
