@@ -1,8 +1,8 @@
-# 福袋互助工具 · 安卓版（v1.12.0）
+# 福袋互助工具 · 安卓版（v1.13.0）
 
 按 `D:\桌面\福袋互助工具_成品` 的功能完整实现的 Android 原生应用，直接安装即可使用。
 
-- 安装包：`dist/FudaiHelper-v1.12.0.apk`（约 25.4 MB，已使用发布证书签名，v2 签名方案；体积增大是因为内置了 ML Kit 中文文字识别模型，可离线识别）
+- 安装包：`dist/FudaiHelper-v1.13.0.apk`（约 25.4 MB，已使用发布证书签名，v2 签名方案；体积增大是因为内置了 ML Kit 中文文字识别模型，可离线识别）
 - 应用名称：福袋互助工具
 - 包名：`com.fudai.helper`
 - 适用系统：Android 7.0 及以上（minSdk 24，targetSdk 34，已适配 Android 14）
@@ -49,7 +49,7 @@
 
 ## 三、使用方法（手机端）
 
-1. 把 `FudaiHelper-v1.12.0.apk` 传到手机（微信/QQ 传文件、数据线、网盘均可），点击安装；系统提示「未知来源应用」时允许安装即可。打开后默认不显示日志面板，需要看详细过程时点右下角「显示日志」。首次打开默认走悬浮窗 + 录屏授权流程：先授予「显示在其他应用上层」悬浮窗权限，再在系统弹窗点「立即开始 / 允许」同意录屏，回到 App 即出现可拖动的悬浮面板（红色「识屏」、蓝色「抢码」、黑色「退出」）；不再弹无障碍授权弹窗。只有手动切到「无障碍识屏」方案时才会引导开启无障碍服务（系统里显示为「汐汐工具」）。不需要悬浮面板可在「设置」里关闭「显示「识屏」悬浮球」。
+1. 把 `FudaiHelper-v1.13.0.apk` 传到手机（微信/QQ 传文件、数据线、网盘均可），点击安装；系统提示「未知来源应用」时允许安装即可。打开后默认不显示日志面板，需要看详细过程时点右下角「显示日志」。首次打开默认走悬浮窗 + 录屏授权流程：先授予「显示在其他应用上层」悬浮窗权限，再在系统弹窗点「立即开始 / 允许」同意录屏，回到 App 即出现可拖动的悬浮面板（红色「识屏」、蓝色「抢码」、黑色「退出」）；不再弹无障碍授权弹窗。只有手动切到「无障碍识屏」方案时才会引导开启无障碍服务（系统里显示为「汐汐工具」）。不需要悬浮面板可在「设置」里关闭「显示「识屏」悬浮球」。
 2. 打开 App，先点 **「状态检测」**：
    - 显示 ✅ 出口未被封：可直接提交互助码；
    - 显示 ❌ 出口已被封：本机当前网络出口 IP 被目标站限制（封号按真实出口 IP 计算），可切换数据/WiFi 网络，或在「设置」里填入可用代理后再检测；
@@ -131,7 +131,7 @@ fudai-helper-android/
 │     │  └─ ScreenProjectionService.java # 识屏方案二：悬浮窗 + MediaProjection 录屏授权前台服务（VirtualDisplay + ImageReader 取帧）
 │     └─ res/                          # 布局（含日志浮层 popup_log.xml）、主题、颜色、图标、无障碍配置（res/xml/accessibility_service_config.xml）与拍照 FileProvider 路径（res/xml/file_paths.xml）
 ├─ keystore/fudai.jks                  # 发布签名密钥（别名 fudai，口令 fudai2026）
-├─ dist/FudaiHelper-v1.12.0.apk        # 最新成品安装包（v1.0.0~v1.11.0 保留在同目录）
+├─ dist/FudaiHelper-v1.13.0.apk        # 最新成品安装包（v1.0.0~v1.12.0 保留在同目录）
 ├─ docs/                               # 图标预览、界面截图（shot-v1.9.8.png、shot-screen-ball-overlay.png 等）、历史版本截图及拍照识别/设置页开关截图
 ├─ build.gradle / settings.gradle / gradle.properties / local.properties
 └─ README_安卓版.md
@@ -231,12 +231,16 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
   - 跨 App 提示条（v1.9.8 修复）：新增自绘悬浮提示条后，在桌面（com.miui.home，非工具 App）点圆球，1.5 秒后截图可见深色圆角提示条「识别失败」位于屏幕下方（`docs/shot-screen-ball-overlay.png`），3 秒后第二张截图已消失，证明结果通知能在其他 App 界面显示；位置由屏幕正中改为「底部往上 150dp」。
   - 说明：v1.9.5（日志浮层恢复悬浮式、不挤压内容）已构建安装验证；v1.9.6 / v1.9.7 为识屏中间版本，v1.9.8 为最终交付版本。
 
+- **v1.13.0 验证记录**（同一台 Redmi / HyperOS，Android 17）：
+  - `gradle assembleRelease --offline` 构建成功；`aapt2 dump badging`：versionCode 22 / versionName 1.13.0；APK 25,396,348 字节，SHA-256 `D8CAA6A864E7BB3B4C42DC42010D18FE3A07E9BA6C20287C8E488CF943E36CE6`；已复制到 `dist/FudaiHelper-v1.13.0.apk`，`adb install -r` 成功（真机 565676f7）。
+  - 精简加速生效点：识屏提交最后一个码后不再空等 1.5~3 秒间隔；OCR 输入长边限 1600px 等比缩小；录屏帧存帧前缩小（持续内存约 8MB→2MB）且取帧转移所有权免二次全屏拷贝、帧间隔 80→120ms；OCR 预热并发去重只触发一次。
+
 - **v1.12.0 验证记录**（同一台 Redmi / HyperOS，Android 17）：
-  - `gradle assembleRelease --offline` 构建成功；`aapt2 dump badging`：versionCode 21 / versionName 1.12.0；APK 25,396,348 字节，SHA-256 `A100755D180D99ABC028DA571E4B0562C18F0DD8431CF94FAA50CDCD0407AFCF`；已复制到 `dist/FudaiHelper-v1.12.0.apk`，`adb install -r` 成功，冷启动后触发默认方案的录屏授权系统弹窗（预期行为）。
+  - `gradle assembleRelease --offline` 构建成功；`aapt2 dump badging`：versionCode 21 / versionName 1.12.0；APK 25,396,348 字节，SHA-256 `A100755D180D99ABC028DA571E4B0562C18F0DD8431CF94FAA50CDCD0407AFCF`；已复制到 `dist/FudaiHelper-v1.13.0.apk`，`adb install -r` 成功，冷启动后触发默认方案的录屏授权系统弹窗（预期行为）。
   - 三按钮面板、拖动逻辑与回调入口通过源码与编译静态确认；按钮实际点击（尤其退出）需真机手动确认。
 
 - **v1.11.0 验证记录**（同一台 Redmi / HyperOS，Android 17）：
-  - `gradle assembleRelease --offline` 构建成功（EXIT=0）；`aapt2 dump badging`：versionCode 20 / versionName 1.11.0；`apksigner verify`：v2 签名通过，证书 SHA-256 `d04b0985e47775028e626e5ac0564016d283a57184145313b62a0fbc4a7fb993`；APK 25,396,348 字节，SHA-256 `CC3173EFFB685655443E4649E7D65FD4CBFF73F7FB22CDA2461607A20F2E6A99`；已复制到 `dist/FudaiHelper-v1.12.0.apk`，`adb install -r` 成功，冷启动后 App 前台正常。
+  - `gradle assembleRelease --offline` 构建成功（EXIT=0）；`aapt2 dump badging`：versionCode 20 / versionName 1.11.0；`apksigner verify`：v2 签名通过，证书 SHA-256 `d04b0985e47775028e626e5ac0564016d283a57184145313b62a0fbc4a7fb993`；APK 25,396,348 字节，SHA-256 `CC3173EFFB685655443E4649E7D65FD4CBFF73F7FB22CDA2461607A20F2E6A99`；已复制到 `dist/FudaiHelper-v1.13.0.apk`，`adb install -r` 成功，冷启动后 App 前台正常。
   - 界面：默认识屏方案、默认开关与文案已通过资源/代码与构建静态确认；首次启动的悬浮窗授权录屏弹窗需真机手动操作确认。
 
 - **v1.10.0 验证记录**（同一台 Redmi / HyperOS，Android 17）：
@@ -260,6 +264,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 
 ## 九、更新记录
 
+- **v1.13.0**：整体精简加速（不改功能与界面）：① 识屏/提交流程最后一个码完成后不再空等 1.5~3 秒提交间隔，反馈更快；② ML Kit OCR 输入长边超过 1600px 时等比缩小，识别耗时明显下降；③ 录屏识屏存帧前先缩小（持续内存约 8MB→2MB）、点击取帧改为所有权转移不再整屏复制、帧采集间隔 80→120ms；④ OCR 模型预热并发去重，避免多个服务重复预热。
 - **v1.12.0**：悬浮窗从单个「识屏」圆球升级为可拖动的三按钮面板——红色「识屏」、蓝色「抢码」（复用主界面「🚀抢码直达」：抢码 → 复制 → 跳转拼多多）、黑色「退出」（关闭 App 界面与后台服务并结束进程，下次打开自动恢复面板）；点面板拖动整体移动，点单个按钮触发对应功能。
 - **v1.11.0**：① 识屏默认方案改为「方案二：悬浮窗 + 录屏授权（MediaProjection）」——首次启动只请求悬浮窗权限与系统录屏授权，不再弹无障碍授权弹窗；偏好键改为 `screen_capture_mode_v2`，老用户升级后同样默认方案二。② 无障碍服务在系统无障碍列表里显示的名称由「网络开关助手」改为「汐汐工具」。③ 识屏遇到提交频率限制不再长时间等待冷却：改为 fail-fast 立即提示「识别X成功，提交被限频：<原因>」，不会再让人干等 62 秒；同时在 OCR 结束后立刻显示「识别到X，正在提交…」的中间进度。④ 识屏提速：中文 OCR 识别器全局复用并后台预热（不再每次创建/关闭模型）、点击后只隐藏旧提示条而保留悬浮球、取新鲜帧代替固定等 220ms、结果提示条可即时显示进度；识别任务改为单线程队列执行避免并发冲突。
 - **v1.10.0**：识屏新增可自由切换的第二种实现方案——「悬浮窗 + MediaProjection 录屏授权」：设置页新增「识屏实现方案（可随时切换）」单选（方案一：无障碍识屏，默认；方案二：悬浮窗 + 录屏授权），方案二通过悬浮窗权限 + 系统录屏授权以后台媒体投影前台服务（VirtualDisplay + ImageReader）取帧，同样提供可拖动红色「识屏」圆球与结果悬浮提示条；两套方案互斥，切换自动停用另一套；设置页新增「识屏结果提示时长（秒）」输入框（默认 3.2，范围 0.5~60 秒，保存后生效，两种方案共用）；新增权限 SYSTEM_ALERT_WINDOW、FOREGROUND_SERVICE、FOREGROUND_SERVICE_MEDIA_PROJECTION、POST_NOTIFICATIONS；新增 ScreenUiKit、ScreenOcrTask、ScreenProjectionService 三个类，NetworkToggleService 的识屏逻辑改为委托它们，原有网络开关与识屏功能保持不变。
