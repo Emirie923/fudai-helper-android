@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fudai.helper'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.fudai.helper"
+        minSdk 24
+        targetSdk 34
+        versionCode 22
+        versionName "1.13.0"
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+    }
+
+    signingConfigs {
+        release {
+            // 公开仓库不包含签名私钥。把你的 keystore 放到 keystore/fudai.jks，
+            // 并在 local.properties 中配置口令即可用正式签名构建：
+            //   release.storePassword=你的口令
+            //   release.keyAlias=别名
+            //   release.keyPassword=你的口令
+            def ks = rootProject.file("keystore/fudai.jks")
+            if (ks.exists()) {
+                storeFile ks
+                def props = new Properties()
+                def lp = rootProject.file("local.properties")
+                if (lp.exists()) { lp.withInputStream { props.load(it) } }
+                storePassword props.getProperty("release.storePassword", "fudai2026")
+                keyAlias props.getProperty("release.keyAlias", "fudai")
+                keyPassword props.getProperty("release.keyPassword", "fudai2026")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            // 没有私钥时回退到 debug 签名，保证 clone 后可直接构建安装
+            signingConfig rootProject.file("keystore/fudai.jks").exists()
+                    ? signingConfigs.release : signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    // 离线中文文字识别（内置模型，不依赖 Google Play 服务）
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+}

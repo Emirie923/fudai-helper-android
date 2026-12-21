@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">福袋互助工具</string>
+    <string name="accessibility_service_label">汐汐工具</string>
+    <string name="accessibility_service_desc">一键切换 WLAN / 飞行模式（展开系统控制中心并点击对应磁贴）；选择无障碍识屏方案时还会截取当前屏幕并在本机离线识别 9 位邀请码。屏幕内容只在本机识别，不会上传。</string>
+</resources>

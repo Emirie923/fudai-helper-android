@@ -262,7 +262,22 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 10. 「干坏事×1」每次用 `onekey` 领取码接口连领并消耗最多 5 条码（不需要无障碍、不重置网络）；「干坏事×N」每点一次连续消耗 N 条（默认 20、最多 100），每消耗 5 个自动用「✈️重置」（飞行模式 开→关）重置一次网络后继续，因此需要先开启无障碍服务；两者都不会把码跳转拼多多使用。
 11. 识屏方案二（默认）无系统版本下限，方案一（无障碍识屏）要求 Android 11 及以上系统；部分禁止截屏的页面（如支付/隐私页面）截屏会失败并提示「识别失败」。识屏方案一依赖无障碍服务开启；方案二依赖悬浮窗权限与系统录屏授权；在「设置」→「显示「识屏」悬浮球」可关闭/开启悬浮球（默认开启），在「设置」→「识屏实现方案」可随时在两种方案间切换。
 
-## 九、更新记录
+## 九、源码与二次开发（任何人可下载修改）
+
+本仓库以 **MIT 许可证** 开源（`LICENSE`）：任何人都可以自由下载、修改、重新构建和再发布，无需额外授权。
+
+- 仓库地址：<https://github.com/Emirie923/fudai-helper-android>
+- 下载源码：打开仓库页面点绿色「Code」→「Download ZIP」；或 `git clone https://github.com/Emirie923/fudai-helper-android.git`
+- 项目为原生 Android（Java / Gradle 8.7 / AGP 8.x），已附带 Gradle Wrapper：
+  - Windows：双击 `gradlew.bat`，或命令行 `gradlew.bat assembleRelease`
+  - macOS / Linux：`chmod +x gradlew && ./gradlew assembleRelease`
+  - 产物：`app/build/outputs/apk/release/app-release.apk`
+  - 需要 JDK 17、Android SDK（compileSdk 34）。脚本会联网下载依赖和 Gradle 8.7；离线构建需自行配置缓存。
+- 签名说明：仓库**不含签名私钥**（`keystore/` 已在 `.gitignore` 排除）。直接用 Wrapper 构建时会自动回退到 Android 默认的 debug 签名，可正常安装使用（与 GitHub Release 上用正式签名发布的 APK 签名不同，二者互相覆盖安装时可能需要先卸载）。要用自己的正式签名：生成 `.jks` 放到 `keystore/fudai.jks`，并在 `local.properties` 中配置 `release.storePassword`、`release.keyAlias`、`release.keyPassword`（见 `app/build.gradle` 注释）。
+- 主要源码：`app/src/main/java/com/fudai/helper/` 下 7 个 Java 文件；界面在 `app/src/main/res/`；网络接口与常量在 `HelperApi.java`。
+- 修改后如需发布：可 fork 仓库后自行建 Release，或提交 Pull Request。
+
+## 十、更新记录
 
 - **v1.13.0**：整体精简加速（不改功能与界面）：① 识屏/提交流程最后一个码完成后不再空等 1.5~3 秒提交间隔，反馈更快；② ML Kit OCR 输入长边超过 1600px 时等比缩小，识别耗时明显下降；③ 录屏识屏存帧前先缩小（持续内存约 8MB→2MB）、点击取帧改为所有权转移不再整屏复制、帧采集间隔 80→120ms；④ OCR 模型预热并发去重，避免多个服务重复预热。
 - **v1.12.0**：悬浮窗从单个「识屏」圆球升级为可拖动的三按钮面板——红色「识屏」、蓝色「抢码」（复用主界面「🚀抢码直达」：抢码 → 复制 → 跳转拼多多）、黑色「退出」（关闭 App 界面与后台服务并结束进程，下次打开自动恢复面板）；点面板拖动整体移动，点单个按钮触发对应功能。

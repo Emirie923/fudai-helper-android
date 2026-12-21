@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 拍照识别的临时照片存放在 cache/camera 下，识别后自动删除 -->
+    <cache-path name="camera" path="camera/" />
+</paths>
